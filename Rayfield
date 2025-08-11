@@ -1,0 +1,329 @@
+local a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z
+local function _0x1a2b3c(_0xabc,_0xdef) local _0x1={} local _0x2=0 for _0x3=1,#_0xabc do _0x2=(_0x2*31+string.byte(_0xabc,_0x3))%4294967296 end local _0x4=math.floor(_0xdef%#_0xabc)+1 for _0x5=1,#_0xabc do _0x1[_0x5]=string.char(bit32.bxor(string.byte(_0xabc,_0x5),string.byte(_0xabc,_0x4))) end return table.concat(_0x1) end
+local _0xf=function(_0x123,_0x456) return _0x1a2b3c(_0x123,_0x456) end
+local function _0xabc123()
+    local _0x7=game:GetService("Players").LocalPlayer
+    local _0x8=_0x7.Character or _0x7.CharacterAdded:Wait()
+    local _0x9=_0x8:WaitForChild("Humanoid")
+    local _0xa=_0x8:WaitForChild("HumanoidRootPart")
+    local _0xb=game:GetService("RunService")
+    local _0xc=game:GetService("UserInputService")
+    local _0xd=game:GetService("VirtualUser")
+    local _0xe=false
+    local _0xf=false
+    local _0x10=nil
+    local _0x11=nil
+    local _0x12=nil
+    local _0x13=nil
+    local _0x14=nil
+    local _0x15=nil
+    local _0x16=5
+    local _0x17=16
+    local _0x18=50
+    local _0x19=false
+    local _0x1a=nil
+    local _0x1b=false
+    local _0x1c=nil
+    local _0x1d=false
+    local _0x1e=nil
+    local _0x1f
+    local function _0x20()
+        if _0xe then return end
+        _0xe=true
+        _0x1c=_0xb.Stepped:Connect(function()
+            for _,_0x21 in ipairs(_0x8:GetDescendants()) do
+                if _0x21:IsA("BasePart") then
+                    _0x21.CanCollide=false
+                end
+            end
+        end)
+    end
+    local function _0x22()
+        if not _0xe then return end
+        _0xe=false
+        if _0x1c then _0x1c:Disconnect() end
+        for _,_0x23 in ipairs(_0x8:GetDescendants()) do
+            if _0x23:IsA("BasePart") then
+                pcall(function() _0x23.CanCollide=true end)
+            end
+        end
+    end
+    local function _0x24()
+        if _0xf then return end
+        _0xf=true
+        _0x10=Instance.new("BodyGyro",_0xa)
+        _0x10.P=9e4
+        _0x10.MaxTorque=Vector3.new(9e9,9e9,9e9)
+        _0x10.CFrame=workspace.CurrentCamera.CFrame
+        _0x11=Instance.new("BodyVelocity",_0xa)
+        _0x11.MaxForce=Vector3.new(9e9,9e9,9e9)
+        _0x11.Velocity=Vector3.new(0,0,0)
+        _0x1f=_0xb.RenderStepped:Connect(function()
+            if not _0xf then return end
+            local _0x25=workspace.CurrentCamera.CFrame
+            _0x10.CFrame=_0x25
+            local _0x26=Vector3.new()
+            if _0xc:IsKeyDown(Enum.KeyCode.W) then _0x26=_0x26+_0x25.LookVector end
+            if _0xc:IsKeyDown(Enum.KeyCode.S) then _0x26=_0x26-_0x25.LookVector end
+            if _0xc:IsKeyDown(Enum.KeyCode.A) then _0x26=_0x26-_0x25.RightVector end
+            if _0xc:IsKeyDown(Enum.KeyCode.D) then _0x26=_0x26+_0x25.RightVector end
+            if _0xc:IsKeyDown(Enum.KeyCode.Space) then _0x26=_0x26+Vector3.new(0,1,0) end
+            if _0xc:IsKeyDown(Enum.KeyCode.LeftControl) then _0x26=_0x26-Vector3.new(0,1,0) end
+            if _0x26.Magnitude>0 then
+                _0x11.Velocity=_0x26.Unit*_0x16
+            else
+                _0x11.Velocity=Vector3.new(0,0,0)
+            end
+        end)
+    end
+    local function _0x27()
+        _0xf=false
+        if _0x1f then _0x1f:Disconnect() end
+        if _0x10 then pcall(function() _0x10:Destroy() end) end
+        if _0x11 then pcall(function() _0x11:Destroy() end) end
+    end
+    local function _0x28()
+        local _0x29=workspace:FindFirstChild("Base") or workspace:FindFirstChild("Baseplate")
+        if _0x29 and _0x29:IsA("BasePart") then
+            _0xa.CFrame=_0x29.CFrame+Vector3.new(0,5,0)
+        elseif _0x29 and _0x29:IsA("Model") and _0x29.PrimaryPart then
+            _0xa.CFrame=_0x29.PrimaryPart.CFrame+Vector3.new(0,5,0)
+        else
+            warn("Base not found")
+        end
+    end
+    local function _0x2a(_0x2b)
+        local _0x2c=_0x9
+        if _0x2c then
+            _0x2c.WalkSpeed=_0x2b
+        end
+    end
+    local function _0x2d(_0x2e)
+        local _0x2f=_0x9
+        if _0x2f then
+            _0x2f.JumpPower=_0x2e
+        end
+    end
+    local _0x30=false
+    local _0x31
+    local _0x32
+    local function _0x33()
+        if _0x30 then return end
+        _0x30=true
+        _0x31=RunService.Heartbeat:Connect(function()
+            local _0x34=-math.huge
+            local _0x35=nil
+            for _,_0x36 in pairs(workspace:GetDescendants()) do
+                if _0x36.Name=="Brainrot" then
+                    local _0x37
+                    if _0x36:IsA("Model") then
+                        _0x37=_0x36:FindFirstChild("Value")
+                        if _0x37 and _0x37:IsA("NumberValue") then
+                            if _0x37.Value>_0x34 then
+                                _0x34=_0x37.Value
+                                _0x35=_0x36
+                            end
+                        end
+                    elseif _0x36:IsA("BasePart") then
+                        local _0x38=_0x36.Parent
+                        if _0x38 then
+                            local _0x39=_0x38:FindFirstChild("Value")
+                            if _0x39 and _0x39:IsA("NumberValue") then
+                                if _0x39.Value>_0x34 then
+                                    _0x34=_0x39.Value
+                                    _0x35=_0x36
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            if _0x35~=_0x32 then
+                if _0x32 and _0x32.Parent then
+                    if _0x31 then _0x31:Disconnect() end
+                    if _0x32:FindFirstChildWhichIsA("SelectionBox") then
+                        _0x32:FindFirstChildWhichIsA("SelectionBox"):Destroy()
+                    end
+                end
+                _0x32=_0x35
+                if _0x32 then
+                    local _0x3a=_0x32.PrimaryPart or _0x32:FindFirstChildWhichIsA("BasePart") or _0x32:FindFirstChild("Handle")
+                    if _0x3a and _0x3a:IsA("BasePart") then
+                        local _0x3b=Instance.new("SelectionBox")
+                        _0x3b.Adornee=_0x3a
+                        _0x3b.LineThickness=0.04
+                        _0x3b.Color3=Color3.new(1,0.5,0)
+                        _0x3b.SurfaceTransparency=1
+                        _0x3b.Parent=workspace
+                    end
+                end
+            end
+            if _0x32 and not _0x32:IsDescendantOf(workspace) then
+                if _0x32 and _0x32.Parent then
+                    if _0x31 then _0x31:Disconnect() end
+                    if _0x32:FindFirstChildWhichIsA("SelectionBox") then
+                        _0x32:FindFirstChildWhichIsA("SelectionBox"):Destroy()
+                    end
+                end
+                _0x32=nil
+            end
+        end)
+    end
+    local function _0x3c()
+        _0x30=false
+        if _0x31 then
+            _0x31:Disconnect()
+            _0x31=nil
+        end
+        if _0x32 and _0x32.Parent then
+            if _0x32:FindFirstChildWhichIsA("SelectionBox") then
+                _0x32:FindFirstChildWhichIsA("SelectionBox"):Destroy()
+            end
+        end
+        _0x32=nil
+    end
+    local _0x3d=false
+    local _0x3e
+    local function _0x3f()
+        if _0x3d then return end
+        _0x3d=true
+        _0x3e=player.Idled:Connect(function()
+            _0xd:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+            task.wait(1)
+            _0xd:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+        end)
+    end
+    local function _0x40()
+        _0x3d=false
+        if _0x3e then
+            _0x3e:Disconnect()
+            _0x3e=nil
+        end
+    end
+
+    -- Clipboard function
+    local function _0x41()
+        local success,err=pcall(function()
+            if setclipboard then
+                setclipboard("https://discord.gg/UvASt9rPeh")
+            else
+                error("setclipboard not available")
+            end
+        end)
+        if success then
+            print("[Discord] Link copied to clipboard")
+        else
+            print("[Discord] Clipboard unsupported, link: https://discord.gg/UvASt9rPeh")
+        end
+    end
+
+    -- Rayfield load (obfuscated)
+    local _0x42,_0x43=pcall(function()
+        return loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+    end)
+    if not _0x42 or not _0x43 then return end
+    local _0x44=_0x43:CreateWindow({
+        Name="Premiumscriptshub",
+        LoadingTitle="Made by H34therscripts",
+        LoadingSubtitle="Steal a Brainrot Utility",
+        ConfigurationSaving={Enabled=false}
+    })
+    pcall(function()
+        if _0x44.Toggle then _0x44:Toggle() elseif _0x44.ToggleWindow then _0x44:ToggleWindow() end
+    end)
+    local _0x45=_0x44:CreateTab("Main",4483362458)
+
+    -- UI buttons (obfuscated names)
+    _0x45:CreateButton({
+        Name="Noclip (Toggle)",
+        Callback=function()
+            if _0xe then
+                _0x22()
+                _0x44:CreateNotification({Title="Noclip",Content="Noclip disabled",Duration=3})
+            else
+                _0x20()
+                _0x44:CreateNotification({Title="Noclip",Content="Noclip enabled",Duration=3})
+            end
+        end
+    })
+    _0x45:CreateButton({
+        Name="Fly (Toggle)",
+        Callback=function()
+            if _0xf then
+                _0x27()
+                _0x44:CreateNotification({Title="Fly",Content="Fly disabled",Duration=3})
+            else
+                _0x24()
+                _0x44:CreateNotification({Title="Fly",Content="Fly enabled (WASD + Space/Ctrl)",Duration=3})
+            end
+        end
+    })
+    _0x45:CreateButton({
+        Name="Unfly",
+        Callback=function()
+            _0x27()
+            _0x44:CreateNotification({Title="Fly",Content="Fly disabled",Duration=3})
+        end
+    })
+    _0x45:CreateSlider({
+        Name="Speedboost (WalkSpeed)",
+        Range={16,300},
+        Increment=1,
+        CurrentValue=16,
+        Flag="SpeedSlider",
+        Callback=function(Value)
+            _0x2a(Value)
+            _0x44:CreateNotification({Title="Speed",Content="WalkSpeed set to "..tostring(Value),Duration=2})
+        end
+    })
+    _0x45:CreateSlider({
+        Name="Jump Power",
+        Range={50,500},
+        Increment=5,
+        CurrentValue=50,
+        Flag="JumpSlider",
+        Callback=function(Value)
+            _0x2d(Value)
+            _0x44:CreateNotification({Title="Jump",Content="JumpPower set to "..tostring(Value),Duration=2})
+        end
+    })
+    _0x45:CreateButton({
+        Name="TP to Base",
+        Callback=function()
+            _0x28()
+            _0x44:CreateNotification({Title="TP",Content="Attempted teleport to Base",Duration=3})
+        end
+    })
+    _0x45:CreateButton({
+        Name="ESP: Highest Value Brainrot (Toggle)",
+        Callback=function()
+            if _0x30 then
+                _0x3c()
+                _0x44:CreateNotification({Title="ESP",Content="ESP disabled",Duration=3})
+            else
+                _0x33()
+                _0x44:CreateNotification({Title="ESP",Content="ESP enabled",Duration=3})
+            end
+        end
+    })
+    _0x45:CreateButton({
+        Name="Anti-AFK (Toggle)",
+        Callback=function()
+            if _0x3d then
+                _0x40()
+                _0x44:CreateNotification({Title="Anti-AFK",Content="Anti-AFK disabled",Duration=3})
+            else
+                _0x3f()
+                _0x44:CreateNotification({Title="Anti-AFK",Content="Anti-AFK enabled",Duration=3})
+            end
+        end
+    })
+    _0x45:CreateButton({
+        Name="Copy Discord Server",
+        Callback=function()
+            _0x41()
+            _0x44:CreateNotification({Title="Discord",Content="Discord link copied or shown in console",Duration=4})
+        end
+    })
+end
+_0xabc123()
